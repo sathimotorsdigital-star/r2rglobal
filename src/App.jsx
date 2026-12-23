@@ -1,19 +1,19 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import StickyWhatsApp from './components/StickyWhatsApp.jsx';
 import StickyCall from './components/StickyCall.jsx';
 
-const Home = lazy(() => import('./pages/Home.jsx'));
-const About = lazy(() => import('./pages/About.jsx'));
-const Services = lazy(() => import('./pages/Services.jsx'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'));
-const Solutions = lazy(() => import('./pages/Solutions.jsx'));
-const Industries = lazy(() => import('./pages/Industries.jsx'));
-const Projects = lazy(() => import('./pages/Projects.jsx'));
-const Contact = lazy(() => import('./pages/Contact.jsx'));
-const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+import Home from './pages/Home.jsx';
+import About from './pages/About.jsx';
+import Services from './pages/Services.jsx';
+import ServiceDetail from './pages/ServiceDetail.jsx';
+import Solutions from './pages/Solutions.jsx';
+import Industries from './pages/Industries.jsx';
+import Projects from './pages/Projects.jsx';
+import Contact from './pages/Contact.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -35,19 +35,17 @@ export default function App() {
       <ScrollToTop />
       <Navbar />
       <main id="main" className="flex-1">
-        <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/solutions" element={<Solutions />} />
-            <Route path="/industries" element={<Industries />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/solutions" element={<Solutions />} />
+          <Route path="/industries" element={<Industries />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
       <StickyWhatsApp />

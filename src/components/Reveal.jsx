@@ -1,14 +1,12 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
-// Subtle fade + 15px upward entrance, triggered once as it enters the viewport.
+// Keep content visible in the static HTML; preserve the motion component.
 export default function Reveal({ children, delay = 0, className = '', as = 'div' }) {
-  const reduce = useReducedMotion();
   const Comp = motion[as] || motion.div;
-  if (reduce) return <Comp className={className}>{children}</Comp>;
   return (
     <Comp
       className={className}
-      initial={{ opacity: 0, y: 15 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay, ease: 'easeOut' }}

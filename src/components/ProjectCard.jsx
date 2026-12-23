@@ -45,7 +45,7 @@ export default function ProjectCard({ project, index = 0 }) {
   return (
     <motion.article
       layout={!reduce}
-      initial={reduce ? false : { opacity: 0, y: 15 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.05 }}
       className="card-r2r card-r2r-hover flex h-full flex-col overflow-hidden"
