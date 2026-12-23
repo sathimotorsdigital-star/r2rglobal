@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SITE_URL = 'https://www.r2rglobal.in';
+export const SITE_URL = 'https://www.r2rglobal.in';
+export const SeoCaptureContext = createContext(null);
 
 const DEFAULT_DESC =
   'R2R Global provides PCB design, electronic circuit development, power electronics, EV charger circuits, solar electronics and automation solutions in Ghaziabad, Uttar Pradesh.';
@@ -12,12 +13,12 @@ export default function Seo({
   noindex = false,
 }) {
   const { pathname } = useLocation();
+  const capture = useContext(SeoCaptureContext);
+  const canonicalUrl = `${SITE_URL}${pathname.replace(/\/+$/, '') || '/'}`;
+  // The prerenderer records the same metadata that client navigation uses.
+  if (capture) capture({ title, description, noindex, canonicalUrl });
 
   useEffect(() => {
-    const canonicalUrl =
-      pathname === '/'
-        ? `${SITE_URL}/`
-        : `${SITE_URL}${pathname}`;
 
     // Page Title
     document.title = title;
@@ -56,13 +57,16 @@ export default function Seo({
       'link[rel="canonical"]'
     );
 
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
+    if (noindex) {
+      canonical?.remove();
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', canonicalUrl);
     }
-
-    canonical.setAttribute('href', canonicalUrl);
 
     // Open Graph Title
     let ogTitle = document.querySelector(
@@ -104,7 +108,8 @@ export default function Seo({
       document.head.appendChild(ogUrl);
     }
 
-    ogUrl.setAttribute('content', canonicalUrl);
+    if (noindex) ogUrl.remove();
+    else ogUrl.setAttribute('content', canonicalUrl);
 
     // Open Graph Site Name
     let ogSiteName = document.querySelector(
@@ -179,7 +184,7 @@ export default function Seo({
       'content',
       description
     );
-  }, [title, description, pathname, noindex]);
+  }, [title, description, canonicalUrl, noindex]);
 
   return null;
 }

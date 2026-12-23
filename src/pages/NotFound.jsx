@@ -6,6 +6,7 @@ export default function NotFound() {
     <section className="section-y">
       <Seo
         title="Page not found | R2R Global"
+        description="This R2R Global page could not be found. Return to the homepage to explore our services."
         noindex={true}
       />
 

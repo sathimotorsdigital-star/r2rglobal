@@ -1,14 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Button from './Button.jsx';
 import TraceBackground from './TraceBackground.jsx';
 import PcbVisual from './PcbVisual.jsx';
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-  const fade = (delay) =>
-    reduce
-      ? {}
-      : { initial: { opacity: 0, y: 15 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, delay } };
+  // Keep prerendered hero content visible before hydration.
+  const fade = (delay) => ({ initial: false, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, delay } });
 
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-gradient-to-b from-white to-r2r-sky">
