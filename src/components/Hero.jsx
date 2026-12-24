@@ -17,15 +17,14 @@ export default function Hero() {
             className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-r2r-tealdark"
           >
             <span className="h-px w-6 bg-r2r-teal" aria-hidden="true" />
-            R2R Global · Circuit Design Company
+            R2R Global · Ghaziabad, Delhi NCR
           </motion.p>
           <motion.h1 id="hero-heading" {...fade(0.05)}>
-            Electronic Circuit Design
-            <br className="hidden sm:block" /> &amp; PCB Development Solutions
+            PCB Design Company
+            <br className="hidden sm:block" /> in India
           </motion.h1>
           <motion.p {...fade(0.12)} className="mt-5 max-w-xl text-base text-r2r-muted sm:text-lg">
-            Engineering reliable electronic circuits, PCB designs and power electronics solutions for EV, solar,
-            lighting, automation and industrial applications.
+            R2R Global is a PCB design company in Delhi NCR, based in Ghaziabad. We develop electronic circuits, custom PCBs, programmable electronics and power electronics solutions for application-specific projects.
           </motion.p>
           <motion.div {...fade(0.2)} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button to="/services" variant="primary">
