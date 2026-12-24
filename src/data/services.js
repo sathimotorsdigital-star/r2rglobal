@@ -173,4 +173,40 @@ export const services = [
       'Prototype, testing and refinement',
     ],
   },
+  {
+    slug: 'microcontroller-programming',
+    icon: 'Cpu',
+    title: 'Microcontroller Programming Services',
+    short: 'Application-specific microcontroller programming and firmware development, defined around the target device, hardware interfaces and required behaviour.',
+    applications: ['Custom control projects', 'LED sequences', 'Sensor-based electronics'],
+    scope: [
+      'Review target microcontroller, hardware and required functions',
+      'Discuss firmware development or authorised code changes',
+      'Agree programming method, deliverables and validation needs',
+    ],
+  },
+  {
+    slug: 'ic-programming',
+    icon: 'CircuitBoard',
+    title: 'IC Programming Services',
+    short: 'IC programming requirements reviewed against the exact device, authorised program file, programming interface and verification needs.',
+    applications: ['Embedded boards', 'Prototype electronics', 'Device programming projects'],
+    scope: [
+      'Review IC part number, package and board status',
+      'Assess supplied authorised program or configuration files',
+      'Agree device compatibility, programming and verification scope',
+    ],
+  },
+  {
+    slug: 'embedded-systems-development',
+    icon: 'Workflow',
+    title: 'Embedded Systems Development',
+    short: 'Embedded project development and project-based programmer engagement, covering the agreed hardware and firmware requirements.',
+    applications: ['Embedded control projects', 'Prototype development', 'Application-specific firmware'],
+    scope: [
+      'Discuss project requirements and target hardware',
+      'Agree project-based programmer engagement and deliverables',
+      'Review hardware interfaces, testing and acceptance criteria',
+    ],
+  },
 ];

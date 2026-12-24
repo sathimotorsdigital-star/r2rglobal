@@ -35,4 +35,8 @@ export const faqs = [
     q: 'Do you manufacture finished chargers?',
     a: 'No. R2R Global currently focuses on electronic circuit and PCB design and development: charger circuit design, power electronics development and custom charging circuit solutions. We do not supply finished, ready-to-sell chargers. Call or WhatsApp us to discuss your requirement.',
   },
+  {
+    q: 'Can I hire an embedded programmer for a specific project?',
+    a: 'Yes. Customers can engage an embedded programmer through R2R Global for a defined project. Share your target hardware, requested functionality and expected deliverables so we can discuss the scope.',
+  },
 ];

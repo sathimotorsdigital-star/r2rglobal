@@ -30,7 +30,10 @@ function MoreLink({ to, children }) {
 export default function Home() {
   return (
     <>
-<Seo title="R2R Global | PCB Design, Power Electronics & EV Charger Solutions" />
+      <Seo
+        title="PCB Design Company in India | R2R Global"
+        description="R2R Global is a PCB design company in Delhi NCR, India, based in Ghaziabad. Explore circuit design, PCB development, programming and electronics R&D services."
+      />
       <Hero />
 
       <section aria-label="Core capabilities" className="section-y">
@@ -54,10 +57,10 @@ export default function Home() {
           <SectionHeading
             eyebrow="Services"
             title="Electronic circuit and PCB services"
-            text="From schematic to prototype for lighting, control, metering and automation electronics."
+            text="From circuit and PCB development to programming and embedded projects, explore our engineering services."
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.slice(0, 6).map((s, i) => (
+            {['circuit-design', 'pcb-design', 'led-pcb', 'microcontroller-programming', 'ic-programming', 'embedded-systems-development'].map((slug) => services.find((service) => service.slug === slug)).map((s, i) => (
               <ServiceCard key={s.slug} item={s} index={i} />
             ))}
           </div>

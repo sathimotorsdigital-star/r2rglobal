@@ -7,6 +7,7 @@ import Reveal from '../components/Reveal.jsx';
 import NotFound from './NotFound.jsx';
 import { services } from '../data/services.js';
 import { solutions } from '../data/solutions.js';
+import { serviceSeo } from '../data/serviceSeo.js';
 
 // One template for every /services/:slug (services and power-electronics solutions).
 export default function ServiceDetail() {
@@ -14,14 +15,16 @@ export default function ServiceDetail() {
   const item = [...services, ...solutions].find((s) => s.slug === slug);
   if (!item) return <NotFound />;
   const isSolution = solutions.some((s) => s.slug === slug);
+  const seo = serviceSeo[slug];
+  const related = (seo?.related || []).map((relatedSlug) => [...services, ...solutions].find((s) => s.slug === relatedSlug)).filter(Boolean);
 
   return (
     <>
       <Seo
-        title={`${item.title} | R2R Global`}
-        description={`${item.short} R2R Global, Ghaziabad.`}
+        title={seo?.title || `${item.title} | R2R Global`}
+        description={seo?.description || `${item.short} R2R Global, Ghaziabad.`}
       />
-      <PageHeader eyebrow={isSolution ? 'Solution' : 'Service'} title={item.title} text={item.short} />
+      <PageHeader eyebrow={isSolution ? 'Solution' : 'Service'} title={seo?.heading || item.title} text={seo?.intro || item.short} />
       <section aria-label={`${item.title} details`} className="section-y">
         <div className="container-r2r grid gap-6 lg:grid-cols-2">
           <Reveal className="card-r2r p-6 sm:p-8">
@@ -54,7 +57,33 @@ export default function ServiceDetail() {
           </Reveal>
         </div>
       </section>
-      <CtaBand />
+      {seo && (
+        <section aria-label="Project information" className="section-y bg-white">
+          <div className="container-r2r grid gap-6 lg:grid-cols-2">
+            {seo.sections.map((section) => (
+              <Reveal key={section.title} className="card-r2r p-6 sm:p-8">
+                <h2 className="text-[length:clamp(1.25rem,1.1rem+0.8vw,1.6rem)]">{section.title}</h2>
+                <p className="mt-4 text-r2r-muted">{section.text}</p>
+              </Reveal>
+            ))}
+            {related.length > 0 && (
+              <Reveal className="card-r2r p-6 sm:p-8">
+                <h2 className="text-[length:clamp(1.25rem,1.1rem+0.8vw,1.6rem)]">Related R2R Global services</h2>
+                <ul className="mt-4 space-y-3">
+                  {related.map((relatedItem) => (
+                    <li key={relatedItem.slug}>
+                      <Link to={`/services/${relatedItem.slug}`} className="font-semibold text-r2r-navy underline decoration-r2r-teal underline-offset-4 hover:text-r2r-deep">
+                        {serviceSeo[relatedItem.slug]?.heading || relatedItem.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      )}
+      <CtaBand title={seo?.ctaTitle} />
     </>
   );
 }
