@@ -1,5 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { CircuitBoard } from 'lucide-react';
+import { CircuitBoard, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { services } from '../data/services.js';
+import { solutions } from '../data/solutions.js';
+import { serviceSeo } from '../data/serviceSeo.js';
 
 // Engineering placeholder artwork: replaced by `project.image` when a real photo is supplied.
 function Placeholder({ variant, name }) {
@@ -42,6 +46,7 @@ function Placeholder({ variant, name }) {
 
 export default function ProjectCard({ project, index = 0 }) {
   const reduce = useReducedMotion();
+  const related = (project.relatedServices || []).map((slug) => [...services, ...solutions].find((item) => item.slug === slug)).filter(Boolean);
   return (
     <motion.article
       layout={!reduce}
@@ -83,6 +88,18 @@ export default function ProjectCard({ project, index = 0 }) {
             </li>
           ))}
         </ul>
+        {related.length > 0 && (
+          <ul aria-label="Related design services" className="mt-auto space-y-1 pt-5">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link to={`/services/${item.slug}`} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-r2r-navy underline-offset-4 hover:underline">
+                  {serviceSeo[item.slug]?.heading || item.title}
+                  <ArrowRight size={14} aria-hidden="true" className="shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </motion.article>
   );
