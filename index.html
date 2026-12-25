@@ -14,6 +14,58 @@
       content="VdBkyEOaMXzkQ7k7Z7nMiOuEtT82z2P3gRgpwcDovIM"
     />
 
+    <!-- Google Analytics: only collect from R2R Global's production domain. -->
+    <script id="r2r-analytics">
+      (function () {
+        if (location.protocol !== 'https:' ||
+            !['www.r2rglobal.in', 'r2rglobal.in'].includes(location.hostname)) return;
+
+        const measurementId = 'G-0SMDRKF3ZZ';
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+        window.gtag('set', 'allow_google_signals', false);
+        window.gtag('set', 'allow_ad_personalization_signals', false);
+        window.gtag('js', new Date());
+        window.gtag('config', measurementId);
+
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+        document.head.appendChild(tag);
+
+        // Capture all contact links, including dynamically rendered pages and SVG icons.
+        // Never send the phone number, WhatsApp message, or contact link URL as event data.
+        document.addEventListener('click', function (event) {
+          const link = event.target?.closest?.('a[href]');
+          if (!link) return;
+          let destination;
+          try {
+            destination = new URL(link.href, location.href);
+          } catch {
+            return;
+          }
+          let name;
+          if (destination.protocol === 'tel:') {
+            name = 'call_click';
+          } else if (destination.protocol === 'https:' &&
+              ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(destination.hostname)) {
+            name = 'whatsapp_click';
+          } else {
+            return;
+          }
+          window.gtag('event', name, {
+            send_to: measurementId,
+            page_path: location.pathname
+          });
+        }, true);
+      })();
+    </script>
+
     <!-- Primary SEO -->
     <title>R2R Global | PCB Design, Power Electronics & EV Charger Solutions</title>
 
