@@ -20,6 +20,7 @@ export const projectFilters = [
 export const projects = [
   {
     id: 'led-reflector-board',
+    relatedServices: ['led-pcb', 'pcb-design', 'reflector-circuit'],
     name: 'LED Reflector Circuit Board',
     category: 'LED',
     tags: ['LED', 'PCB Design'],
@@ -33,6 +34,7 @@ export const projects = [
 
   {
     id: 'smps-charger-pcb',
+    relatedServices: ['smps-charger-circuit', 'custom-power-electronics', 'pcb-design'],
     name: 'SMPS Charger Circuit PCB',
     category: 'Power Electronics',
     tags: ['Power Electronics', 'PCB Design'],
@@ -46,6 +48,7 @@ export const projects = [
 
   {
     id: 'ev-charger-board',
+    relatedServices: ['ev-charger-circuit', 'custom-power-electronics', 'pcb-design'],
     name: 'EV Charger Control Board',
     category: 'EV',
     tags: ['EV', 'Power Electronics'],
@@ -59,6 +62,7 @@ export const projects = [
 
   {
     id: 'solar-mppt-board',
+    relatedServices: ['solar-mppt', 'custom-power-electronics'],
     name: 'Solar MPPT Controller Board',
     category: 'Solar',
     tags: ['Solar', 'Power Electronics'],
@@ -72,6 +76,7 @@ export const projects = [
 
   {
     id: 'running-indicator-board',
+    relatedServices: ['led-pcb', 'running-indicator-circuit'],
     name: 'Running Indicator LED Board',
     category: 'LED',
     tags: ['LED', 'PCB Design'],
@@ -85,6 +90,7 @@ export const projects = [
 
   {
     id: 'matrix-led-board',
+    relatedServices: ['led-pcb', 'matrix-led-circuit'],
     name: 'Matrix LED Display Board',
     category: 'LED',
     tags: ['LED', 'PCB Design'],
@@ -98,6 +104,7 @@ export const projects = [
 
   {
     id: 'pid-controller-board',
+    relatedServices: ['pid-controller', 'circuit-design'],
     name: 'PID Controller Board',
     category: 'Automation',
     tags: ['Automation', 'PCB Design'],
@@ -111,6 +118,7 @@ export const projects = [
 
   {
     id: 'metering-board',
+    relatedServices: ['metering-circuits', 'circuit-design'],
     name: 'Metering Circuit Board',
     category: 'Automation',
     tags: ['Automation', 'PCB Design'],
