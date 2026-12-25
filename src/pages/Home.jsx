@@ -111,7 +111,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Featured Projects"
             title="Selected PCB and circuit work"
-            text="Project photos will be added here. Confidential schematics are not published."
+            text="Explore LED, SMPS and EV charger circuit examples and the related design services. Confidential schematics are not published."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {projects.slice(0, 3).map((p, i) => (

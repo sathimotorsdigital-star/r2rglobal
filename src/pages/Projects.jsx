@@ -18,7 +18,7 @@ export default function Projects() {
       <PageHeader
         eyebrow="Projects"
         title="PCB and circuit development work"
-        text="Project photos will replace the placeholders as they are supplied. Confidential schematics and proprietary files are not published."
+        text="Explore examples of LED, power electronics, EV, solar and automation circuit work. Confidential schematics and proprietary files are not published."
       />
       <section aria-label="Project portfolio" className="section-y">
         <div className="container-r2r">

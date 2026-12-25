@@ -8,6 +8,7 @@ import NotFound from './NotFound.jsx';
 import { services } from '../data/services.js';
 import { solutions } from '../data/solutions.js';
 import { serviceSeo } from '../data/serviceSeo.js';
+import { projects } from '../data/projects.js';
 
 // One template for every /services/:slug (services and power-electronics solutions).
 export default function ServiceDetail() {
@@ -17,6 +18,8 @@ export default function ServiceDetail() {
   const isSolution = solutions.some((s) => s.slug === slug);
   const seo = serviceSeo[slug];
   const related = (seo?.related || []).map((relatedSlug) => [...services, ...solutions].find((s) => s.slug === relatedSlug)).filter(Boolean);
+
+  const relatedProjects = projects.filter((project) => project.relatedServices?.includes(slug));
 
   return (
     <>
@@ -80,6 +83,22 @@ export default function ServiceDetail() {
                 </ul>
               </Reveal>
             )}
+          </div>
+        </section>
+      )}
+      {relatedProjects.length > 0 && (
+        <section aria-label="Related circuit work" className="section-y">
+          <div className="container-r2r">
+            <h2>Related PCB and circuit work</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedProjects.map((project) => (
+                <article key={project.id} className="card-r2r p-5">
+                  <h3>{project.name}</h3>
+                  <p className="mt-2 text-sm text-r2r-muted">{project.description}</p>
+                </article>
+              ))}
+            </div>
+            <Link to="/projects" className="mt-5 inline-flex min-h-[44px] items-center font-semibold text-r2r-navy underline underline-offset-4">Explore PCB and circuit projects</Link>
           </div>
         </section>
       )}
