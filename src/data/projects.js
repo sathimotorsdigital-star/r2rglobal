@@ -34,7 +34,7 @@ export const projects = [
 
   {
     id: 'smps-charger-pcb',
-    relatedServices: ['smps-charger-circuit', 'custom-power-electronics', 'pcb-design'],
+    relatedServices: ['smps-charger-circuit', 'custom-power-electronics', 'pcb-design', 'custom-circuit-development'],
     name: 'SMPS Charger Circuit PCB',
     category: 'Power Electronics',
     tags: ['Power Electronics', 'PCB Design'],
@@ -90,7 +90,7 @@ export const projects = [
 
   {
     id: 'matrix-led-board',
-    relatedServices: ['led-pcb', 'matrix-led-circuit'],
+    relatedServices: ['led-pcb', 'matrix-led-circuit', 'custom-circuit-development'],
     name: 'Matrix LED Display Board',
     category: 'LED',
     tags: ['LED', 'PCB Design'],
@@ -104,7 +104,7 @@ export const projects = [
 
   {
     id: 'pid-controller-board',
-    relatedServices: ['pid-controller', 'circuit-design'],
+    relatedServices: ['pid-controller', 'circuit-design', 'custom-circuit-development'],
     name: 'PID Controller Board',
     category: 'Automation',
     tags: ['Automation', 'PCB Design'],
