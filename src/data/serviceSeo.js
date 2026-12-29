@@ -38,6 +38,20 @@ export const serviceSeo = {
     ],
     related: ['running-indicator-circuit', 'matrix-led-circuit', 'microcontroller-programming'],
   },
+  'matrix-led-circuit': {
+    heading: 'Matrix LED Circuit Design',
+    title: 'Matrix LED Circuit Design | R2R Global',
+    description: 'R2R Global develops matrix LED circuit boards for pattern, signage and indicator applications. Discuss LED layout, display behaviour, drive requirements and PCB dimensions.',
+    intro: 'R2R Global develops matrix LED circuit boards for applications that use an array of LEDs to display patterns, symbols or messages. The design starts with the intended display behaviour, LED arrangement, board shape, available supply and mounting constraints.',
+    sections: [
+      { title: 'Define the display and its pattern', text: 'Specify the matrix dimensions, LED type and colour, required patterns or messages, viewing conditions and whether patterns need to change while the product operates. The display geometry and control requirements should be agreed together before PCB layout.' },
+      { title: 'Matrix drive and board design', text: 'The design review considers the selected row-and-column drive approach, LED current requirements, power distribution and the interface to the controller. Board placement and routing also need to account for connectors, available enclosure space and thermal conditions.' },
+      { title: 'Planning the control sequence', text: 'Share the required startup display, pattern timing, triggers and expected response after reset or loss of supply. If existing firmware or a controller is involved, provide the exact device details and only the files you are authorised to use.' },
+      { title: 'Prototype review and project brief', text: 'Agree the checks for display consistency, correct pattern order, visible response and behaviour under the intended supply conditions. A design brief can include the LED arrangement drawing, mechanical dimensions, supply specifications and examples of the desired patterns.' },
+    ],
+    related: ['led-pcb', 'running-indicator-circuit', 'microcontroller-programming', 'pcb-design'],
+    ctaTitle: 'Discuss your matrix LED circuit requirement',
+  },
   'custom-circuit-development': {
     heading: 'Electronics R&D Services',
     title: 'Electronics R&D Services | R2R Global',
