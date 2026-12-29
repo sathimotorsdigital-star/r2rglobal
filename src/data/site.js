@@ -1,3 +1,6 @@
+import { services } from './services.js';
+import { solutions } from './solutions.js';
+
 export const SITE = {
   name: 'R2R Global',
   tagline: 'Circuit Design Company',
@@ -42,6 +45,24 @@ export const CALL_HREF = `tel:${PRIMARY.tel}`;
 export const WHATSAPP_HREF = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
   SITE.whatsappMessage
 )}`;
+
+// Match only real service routes. The customer can edit the suggested message; no form is required.
+export function getServiceInquiry(pathname) {
+  const slug = /^\/services\/([^/]+)\/?$/.exec(pathname)?.[1];
+  const service = [...services, ...solutions].find((item) => item.slug === slug);
+  if (!service) return null;
+  const message = [
+    'Hello R2R Global, I would like to discuss a project quote.',
+    'Service: ' + service.title,
+    'Project requirement:',
+    'Prototype or expected quantity (if known):',
+    'Target timeline (if known):',
+  ].join('\n');
+  return {
+    title: service.title,
+    whatsappHref: `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`,
+  };
+}
 
 export const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(
   SITE.mapQuery
