@@ -1,5 +1,6 @@
+import { useLocation } from 'react-router-dom';
 import { Phone, MessageCircle } from 'lucide-react';
-import { CALL_HREF, WHATSAPP_HREF } from '../data/site.js';
+import { CALL_HREF, WHATSAPP_HREF, getServiceInquiry } from '../data/site.js';
 import Button from './Button.jsx';
 import Reveal from './Reveal.jsx';
 
@@ -7,6 +8,7 @@ export default function CtaBand({
   title = 'Have a circuit or PCB requirement?',
   text = 'Call or message us on WhatsApp to discuss it.',
 }) {
+  const inquiry = getServiceInquiry(useLocation().pathname);
   return (
     <section aria-label="Contact us" className="section-y">
       <div className="container-r2r">
@@ -17,7 +19,7 @@ export default function CtaBand({
             <Button href={CALL_HREF} variant="secondary" className="!border-white !bg-white">
               <Phone size={18} aria-hidden="true" /> Call Now
             </Button>
-            <Button href={WHATSAPP_HREF} variant="whatsapp" external>
+            <Button href={inquiry?.whatsappHref || WHATSAPP_HREF} variant="whatsapp" external>
               <MessageCircle size={18} aria-hidden="true" /> WhatsApp Us
             </Button>
           </div>

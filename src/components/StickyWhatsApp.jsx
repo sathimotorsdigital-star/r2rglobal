@@ -1,10 +1,12 @@
+import { useLocation } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
-import { WHATSAPP_HREF } from '../data/site.js';
+import { WHATSAPP_HREF, getServiceInquiry } from '../data/site.js';
 
 export default function StickyWhatsApp() {
+  const inquiry = getServiceInquiry(useLocation().pathname);
   return (
     <a
-      href={WHATSAPP_HREF}
+      href={inquiry?.whatsappHref || WHATSAPP_HREF}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with R2R Global on WhatsApp"
