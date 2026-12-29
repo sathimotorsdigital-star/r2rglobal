@@ -128,6 +128,22 @@ export default function ServiceDetail() {
         </section>
       )}
       {slug === "pcb-design" && <PcbProjectBrief />}
+      {seo?.faqs?.length > 0 && (
+        <section aria-labelledby="service-faq-heading" className="section-y">
+          <div className="container-r2r">
+            <h2 id="service-faq-heading">{seo.heading} FAQs</h2>
+            <div className="mt-6 grid gap-4 lg:grid-cols-2">
+              {seo.faqs.map(({ q, a }) => (
+                <article key={q} className="card-r2r p-6">
+                  <h3 className="text-lg font-semibold">{q}</h3>
+                  <p className="mt-3 text-r2r-muted">{a}</p>
+                </article>
+              ))}
+            </div>
+            <Link to="/contact" className="mt-5 inline-flex min-h-[44px] items-center font-semibold text-r2r-navy underline underline-offset-4">Request a project quote</Link>
+          </div>
+        </section>
+      )}
       {relatedProjects.length > 0 && (
         <section aria-label="Related circuit work" className="section-y">
           <div className="container-r2r">
