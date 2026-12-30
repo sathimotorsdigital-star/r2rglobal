@@ -9,6 +9,7 @@ import { services } from '../data/services.js';
 import { solutions } from '../data/solutions.js';
 import { serviceSeo } from '../data/serviceSeo.js';
 import { projects } from '../data/projects.js';
+import { articlePath, guidesForService } from '../data/blog.js';
 
 // A reusable brief that buyers and engineers can copy into their own project notes.
 const pcbBriefFields = [
@@ -60,6 +61,7 @@ export default function ServiceDetail() {
   const seo = serviceSeo[slug];
   const related = (seo?.related || []).map((relatedSlug) => [...services, ...solutions].find((s) => s.slug === relatedSlug)).filter(Boolean);
 
+  const guides = guidesForService(slug);
   const relatedProjects = projects.filter((project) => project.relatedServices?.includes(slug));
 
   return (
@@ -157,6 +159,21 @@ export default function ServiceDetail() {
               ))}
             </div>
             <Link to="/projects" className="mt-5 inline-flex min-h-[44px] items-center font-semibold text-r2r-navy underline underline-offset-4">Explore PCB and circuit projects</Link>
+          </div>
+        </section>
+      )}
+      {guides.length > 0 && (
+        <section className="border-t border-r2r-line bg-white py-10" aria-label="Helpful project guides">
+          <div className="container-r2r">
+            <h2 className="text-2xl">Helpful project guides</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {guides.map((guide) => (
+                <article key={guide.slug} className="card-r2r p-6">
+                  <h3><Link to={articlePath(guide)} className="font-semibold text-r2r-navy underline decoration-r2r-teal underline-offset-4">{guide.title}</Link></h3>
+                  <p className="mt-3 text-sm text-r2r-muted">{guide.excerpt}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
