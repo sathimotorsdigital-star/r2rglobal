@@ -71,4 +71,21 @@ for (const article of articles) {
   if (!main.includes('https://wa.me/') || !main.includes('tel:')) throw new Error('Missing enquiry buttons: ' + path);
   console.log('PASS article: ' + path);
 }
+// Existing portfolio examples are crawlable and point interested buyers to the
+// right service and a project-qualified enquiry, without creating thin URLs.
+const projectHtml = await readFile(resolve(out, 'projects.html'), 'utf8');
+const projectIds = ['led-reflector-board', 'smps-charger-pcb', 'ev-charger-board', 'solar-mppt-board', 'running-indicator-board', 'matrix-led-board', 'pid-controller-board', 'metering-board'];
+for (const id of projectIds) {
+  const article = [...projectHtml.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(m => m[0]).find(html => html.includes(`id="${id}"`));
+  if (!article || !article.includes('Planning a similar project?') || !article.includes('What to review before approval') || !article.includes('https://wa.me/') || !article.includes('href="/services/')) {
+    throw new Error(`Incomplete portfolio example: ${id}`);
+  }
+}
+const portfolioServicePaths = ['/services/pcb-design', '/services/led-pcb', '/services/custom-power-electronics', '/services/circuit-design'];
+for (const path of portfolioServicePaths) {
+  const html = await readFile(resolve(out, path.slice(1) + '.html'), 'utf8');
+  if (!projectIds.some(id => html.includes(`href="/projects#${id}"`))) throw new Error(`Missing specific project link from ${path}`);
+}
+if (!projectHtml.includes('<link rel="canonical" href="' + canonicalOrigin + '/projects"') || !urls.includes(canonicalOrigin + '/projects')) throw new Error('Portfolio canonical or sitemap entry missing');
+console.log('PASS: 8 portfolio examples with requirements, related service links, and project-qualified WhatsApp enquiries.');
 console.log(`PASS: all 20 approved keywords mapped to 11 landing pages; ${expectedCount} unique sitemap URLs, including blog and ${articles.length} articles.`);
