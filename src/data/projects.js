@@ -28,6 +28,8 @@ export const projects = [
     tech: ['Constant-current drive', 'Custom LED layout'],
     description:
       'LED board and driver arrangement designed around a reflector housing.',
+    enquiry: 'For a similar reflector board, share the housing dimensions, LED arrangement, supply conditions and intended light output. The design review can address driver requirements, mounting and available heat paths.',
+    review: 'Agree the board outline, electrical interface and light-output acceptance requirements before prototype approval.',
     variant: 'led',
     image: img1,
   },
@@ -42,6 +44,8 @@ export const projects = [
     tech: ['Switch-mode power stage', 'Feedback regulation'],
     description:
       'Switch-mode charger circuit with protection stages and a power-oriented PCB layout.',
+    enquiry: 'For a new charger project, share the input supply, battery type, charging requirements, enclosure constraints and applicable product standards. Confirm whether the scope is circuit development, PCB layout or prototype evaluation.',
+    review: 'Agree product-specific charging, thermal and safety verification requirements; the example does not establish compliance or operating ratings.',
     variant: 'power',
     image: img2,
   },
@@ -56,6 +60,8 @@ export const projects = [
     tech: ['Charge control', 'Protection circuits'],
     description:
       'Charger circuit design for electric two-wheeler battery packs.',
+    enquiry: 'For an electric two-wheeler charging requirement, provide the battery and BMS specifications, charger interface, intended operating conditions and applicable standards. Define the required design deliverables before estimating the work.',
+    review: 'Confirm the battery and charger interface, acceptance criteria and responsibilities for product-level testing.',
     variant: 'power',
     image: img3,
   },
@@ -70,6 +76,8 @@ export const projects = [
     tech: ['MPPT control', 'Voltage and current sensing'],
     description:
       'Maximum power point tracking controller circuit for solar charging.',
+    enquiry: 'For a similar controller, share the solar module specifications, battery system, intended operating conditions and enclosure dimensions. Discuss whether control-circuit development, sensing interfaces or a board revision is required.',
+    review: 'Agree the expected operating range and evaluation conditions before approving the controller design.',
     variant: 'solar',
     image: img4,
   },
@@ -84,6 +92,8 @@ export const projects = [
     tech: ['Sequencing logic', 'LED drive stages'],
     description:
       'Sequencing circuit for running and chasing LED indicators.',
+    enquiry: 'For a custom indicator, share the fixture dimensions, desired sequence, trigger and reset behaviour, supply conditions and LED arrangement. Where programmable control is needed, define the timing and functional requirements.',
+    review: 'Agree the visual sequence, board fit and intended functional tests; firmware requirements depend on the selected control approach.',
     variant: 'led',
     image: img5,
   },
@@ -98,6 +108,8 @@ export const projects = [
     tech: ['Row-column scanning', 'Modular layout'],
     description:
       'Matrix LED circuit with scanning drive for pattern displays.',
+    enquiry: 'For a matrix display project, provide the display dimensions, row and column arrangement, intended patterns, brightness requirements and control interface. Clarify whether new firmware or only a circuit and PCB design is required.',
+    review: 'Confirm display behaviour, mechanical fit and the evaluation criteria for the agreed design.',
     variant: 'matrix',
     image: img6,
   },
@@ -112,6 +124,8 @@ export const projects = [
     tech: ['Sensor conditioning', 'PID control loop'],
     description:
       'PID-based controller circuit with sensor input and output stage.',
+    enquiry: 'For a process controller, provide the sensor and load information, process requirements, available supply and required control behaviour. Describe the interfaces and enclosure constraints rather than assuming a particular controller implementation.',
+    review: 'Define normal operating conditions, response requirements and the agreed acceptance tests for the intended process.',
     variant: 'control',
     image: img7,
   },
@@ -126,6 +140,8 @@ export const projects = [
     tech: ['Signal conditioning', 'Display interface'],
     description:
       'Measurement and metering electronics with conditioned sensing inputs.',
+    enquiry: 'For a custom metering board, provide the measurement range, required accuracy, display or communication requirements and intended operating environment. Confirm the input interface and the documentation needed for the design handover.',
+    review: 'Agree how the intended measurement accuracy and interface behaviour will be evaluated at the prototype stage.',
     variant: 'control',
     image: img8,
   },
