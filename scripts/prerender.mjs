@@ -22,7 +22,7 @@ function headFor(seo) {
     `<meta name="description" content="${description}" />`,
     `<meta name="robots" content="${seo.noindex ? 'noindex, nofollow' : 'index, follow'}" />`,
     seo.noindex ? '' : `<link rel="canonical" href="${canonical}" />`,
-    '<meta property="og:type" content="website" />',
+    `<meta property="og:type" content="${escapeHtml(seo.ogType || 'website')}" />`,
     '<meta property="og:site_name" content="R2R Global" />',
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
