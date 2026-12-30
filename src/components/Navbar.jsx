@@ -45,7 +45,7 @@ export default function Navbar() {
                   to={link.to}
                   end={link.end}
                   className={({ isActive }) =>
-                    `relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    `relative rounded-lg px-2.5 py-2 text-sm xl:px-3.5 font-semibold transition-colors ${
                       isActive ? 'text-r2r-navy' : 'text-r2r-muted hover:text-r2r-navy'
                     }`
                   }
@@ -55,7 +55,7 @@ export default function Navbar() {
                       {link.label}
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-x-3.5 -bottom-[1px] h-0.5 rounded-full bg-r2r-teal transition-opacity ${
+                        className={`absolute inset-x-2.5 xl:inset-x-3.5 -bottom-[1px] h-0.5 rounded-full bg-r2r-teal transition-opacity ${
                           isActive ? 'opacity-100' : 'opacity-0'
                         }`}
                       />
