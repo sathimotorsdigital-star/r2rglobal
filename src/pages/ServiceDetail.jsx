@@ -153,7 +153,7 @@ export default function ServiceDetail() {
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {relatedProjects.map((project) => (
                 <article key={project.id} className="card-r2r p-5">
-                  <h3>{project.name}</h3>
+                  <h3><Link to={`/projects#${project.id}`} className="font-semibold text-r2r-navy underline decoration-r2r-teal underline-offset-4 hover:text-r2r-deep">{project.name}</Link></h3>
                   <p className="mt-2 text-sm text-r2r-muted">{project.description}</p>
                 </article>
               ))}
