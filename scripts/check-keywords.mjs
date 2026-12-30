@@ -3,6 +3,7 @@
 // naturally ("hire an embedded programmer") rather than awkward exact matches.
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { articles, articlePath } from '../src/data/blog.js';
 
 const map = [
   ['PCB Design Services', '/services/pcb-design'],
@@ -46,8 +47,28 @@ for (const [keyword, path, naturalVariant] of map) {
 if (map.length !== 20 || new Set(map.map(([keyword]) => keyword)).size !== 20 || pages.size !== 11) throw new Error('Approved keyword/page mapping changed');
 const sitemap = await readFile(resolve(out, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-if (urls.length !== 28 || new Set(urls).size !== 28) throw new Error('Expected 28 distinct sitemap URLs');
+const expectedCount = 28 + 1 + articles.length;
+if (urls.length !== expectedCount || new Set(urls).size !== expectedCount) throw new Error(`Expected ${expectedCount} distinct sitemap URLs`);
 for (const path of pages.keys()) {
   if (!urls.includes(canonicalOrigin + path)) throw new Error(`Missing sitemap URL: ${path}`);
 }
-console.log('PASS: all 20 approved keywords mapped to 11 landing pages; 28 unique sitemap URLs.');
+const blogIndex = await readFile(resolve(out, 'blog.html'), 'utf8');
+if (!urls.includes(canonicalOrigin + '/blog') || !blogIndex.includes('<link rel="canonical" href="' + canonicalOrigin + '/blog"')) throw new Error('Blog index missing');
+for (const article of articles) {
+  const path = articlePath(article);
+  const html = await readFile(resolve(out, path.slice(1) + '.html'), 'utf8');
+  if (!urls.includes(canonicalOrigin + path) || !blogIndex.includes('href="' + path + '"')) throw new Error('Blog article not discoverable: ' + path);
+  if (!html.includes('<link rel="canonical" href="' + canonicalOrigin + path + '"') || !html.includes('content="article"')) throw new Error('Invalid article metadata: ' + path);
+  const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
+  if (!main || !normalize(main).includes(normalize(article.title))) throw new Error('Article body missing: ' + path);
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  if (!schemas.some(s => s['@type'] === 'Article' && s.url === canonicalOrigin + path && s.headline === article.title)) throw new Error('Article schema missing: ' + path);
+  for (const slug of article.relatedServices) {
+    const servicePath = '/services/' + slug;
+    const servicePage = await readFile(resolve(out, servicePath.slice(1) + '.html'), 'utf8');
+    if (!main.includes('href="' + servicePath + '"') || !servicePage.includes('href="' + path + '"')) throw new Error('Missing reciprocal guide link: ' + slug);
+  }
+  if (!main.includes('https://wa.me/') || !main.includes('tel:')) throw new Error('Missing enquiry buttons: ' + path);
+  console.log('PASS article: ' + path);
+}
+console.log(`PASS: all 20 approved keywords mapped to 11 landing pages; ${expectedCount} unique sitemap URLs, including blog and ${articles.length} articles.`);
