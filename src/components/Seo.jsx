@@ -11,12 +11,13 @@ export default function Seo({
   title = 'R2R Global | PCB Design, Power Electronics & EV Charger Solutions',
   description = DEFAULT_DESC,
   noindex = false,
+  ogType: openGraphType = "website",
 }) {
   const { pathname } = useLocation();
   const capture = useContext(SeoCaptureContext);
   const canonicalUrl = `${SITE_URL}${pathname.replace(/\/+$/, '') || '/'}`;
   // The prerenderer records the same metadata that client navigation uses.
-  if (capture) capture({ title, description, noindex, canonicalUrl });
+  if (capture) capture({ title, description, noindex, canonicalUrl, ogType: openGraphType });
 
   useEffect(() => {
 
@@ -138,7 +139,7 @@ export default function Seo({
       document.head.appendChild(ogType);
     }
 
-    ogType.setAttribute('content', 'website');
+    ogType.setAttribute('content', openGraphType);
 
     // Twitter Card
     let twitterCard = document.querySelector(
@@ -184,7 +185,7 @@ export default function Seo({
       'content',
       description
     );
-  }, [title, description, canonicalUrl, noindex]);
+  }, [title, description, canonicalUrl, noindex, openGraphType]);
 
   return null;
 }
