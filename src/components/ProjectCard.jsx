@@ -1,9 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { CircuitBoard, ArrowRight } from 'lucide-react';
+import { CircuitBoard, ArrowRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { services } from '../data/services.js';
 import { solutions } from '../data/solutions.js';
 import { serviceSeo } from '../data/serviceSeo.js';
+import { SITE } from '../data/site.js';
 
 // Engineering placeholder artwork: replaced by `project.image` when a real photo is supplied.
 function Placeholder({ variant, name }) {
@@ -44,22 +45,30 @@ function Placeholder({ variant, name }) {
   );
 }
 
-export default function ProjectCard({ project, index = 0 }) {
+export default function ProjectCard({ project, index = 0, detailed = false }) {
   const reduce = useReducedMotion();
   const related = (project.relatedServices || []).map((slug) => [...services, ...solutions].find((item) => item.slug === slug)).filter(Boolean);
+  const enquiryHref = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent([
+    'Hello R2R Global, I would like to discuss a similar circuit project.',
+    'Reference: ' + project.name,
+    'Product requirement:',
+    'Available design files or sample:',
+    'Expected quantity and timeline (if known):',
+  ].join('\n'))}`;
   return (
     <motion.article
+      id={detailed ? project.id : undefined}
       layout={!reduce}
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.05 }}
-      className="card-r2r card-r2r-hover flex h-full flex-col overflow-hidden"
+      className="card-r2r card-r2r-hover flex h-full scroll-mt-28 flex-col overflow-hidden"
     >
       <div className="aspect-[5/3] w-full overflow-hidden border-b border-r2r-line bg-r2r-sky">
         {project.image ? (
           <img
             src={project.image}
-            alt={`${project.name} PCB`}
+            alt={`${project.name} — circuit board example`}
             loading="lazy"
             decoding="async"
             width="400"
@@ -88,6 +97,18 @@ export default function ProjectCard({ project, index = 0 }) {
             </li>
           ))}
         </ul>
+        {detailed && (
+          <div className="mt-5 space-y-4 border-t border-r2r-line pt-5 text-sm leading-relaxed text-r2r-muted">
+            <div>
+              <h4 className="font-semibold text-r2r-navy">Planning a similar project?</h4>
+              <p className="mt-2">{project.enquiry}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold text-r2r-navy">What to review before approval</h4>
+              <p className="mt-2">{project.review}</p>
+            </div>
+          </div>
+        )}
         {related.length > 0 && (
           <ul aria-label="Related design services" className="mt-auto space-y-1 pt-5">
             {related.map((item) => (
@@ -99,6 +120,15 @@ export default function ProjectCard({ project, index = 0 }) {
               </li>
             ))}
           </ul>
+        )}
+        {detailed ? (
+          <a href={enquiryHref} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#128C4A] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0E7A40]" aria-label={`Discuss a project similar to ${project.name} on WhatsApp`}>
+            <MessageCircle size={18} aria-hidden="true" /> Discuss a similar project
+          </a>
+        ) : (
+          <Link to={`/projects#${project.id}`} className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-r2r-navy underline underline-offset-4 hover:text-r2r-deep">
+            View project example <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         )}
       </div>
     </motion.article>
