@@ -75,6 +75,7 @@ export const NAV_LINKS = [
   { to: '/solutions', label: 'Solutions' },
   { to: '/industries', label: 'Industries' },
   { to: '/projects', label: 'Projects' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -84,6 +85,7 @@ export const FOOTER_QUICK = [
   { to: '/services', label: 'Services' },
   { to: '/solutions', label: 'Solutions' },
   { to: '/projects', label: 'Projects' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ];
 
