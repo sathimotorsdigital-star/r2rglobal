@@ -6,10 +6,12 @@ import { SeoCaptureContext, SITE_URL } from './components/Seo.jsx';
 import { NAV_LINKS } from './data/site.js';
 import { services } from './data/services.js';
 import { solutions } from './data/solutions.js';
+import { articles, articlePath } from './data/blog.js';
 
 export { SITE_URL };
 export const routes = [
   ...NAV_LINKS.map(({ to }) => to),
+  ...articles.map(articlePath),
   ...[...services, ...solutions].map(({ slug }) => `/services/${slug}`),
 ];
 
