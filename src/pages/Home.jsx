@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import Seo from '../components/Seo.jsx';
 import Hero from '../components/Hero.jsx';
+import Button from '../components/Button.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import CapabilityCard from '../components/CapabilityCard.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
@@ -16,6 +17,8 @@ import { capabilities, services } from '../data/services.js';
 import { solutions } from '../data/solutions.js';
 import { industries } from '../data/industries.js';
 import { projects } from '../data/projects.js';
+import { serviceSeo } from '../data/serviceSeo.js';
+import { CALL_HREF, WHATSAPP_HREF } from '../data/site.js';
 
 function MoreLink({ to, children }) {
   return (
@@ -57,14 +60,25 @@ export default function Home() {
           <SectionHeading
             eyebrow="Services"
             title="Electronic circuit and PCB services"
-            text="From circuit and PCB development to programming and embedded projects, explore our engineering services."
+            text={<>From custom PCB design and programming to embedded systems, explore our engineering services. Planning a new electronic product? Start with our <Link to="/services/custom-circuit-development" className="font-semibold text-r2r-navy underline underline-offset-4">electronics R&amp;D services</Link>.</>}
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {['circuit-design', 'pcb-design', 'led-pcb', 'microcontroller-programming', 'ic-programming', 'embedded-systems-development'].map((slug) => services.find((service) => service.slug === slug)).map((s, i) => (
-              <ServiceCard key={s.slug} item={s} index={i} />
+            {['pcb-design', 'circuit-design', 'microcontroller-programming', 'ic-programming', 'led-pcb', 'embedded-systems-development'].map((slug) => services.find((service) => service.slug === slug)).map((s, i) => (
+              <ServiceCard key={s.slug} item={{ ...s, title: serviceSeo[s.slug].heading }} index={i} />
             ))}
           </div>
           <MoreLink to="/services">View all services</MoreLink>
+          <div className="mt-6 text-center">
+            <p className="mb-4 text-r2r-muted">Have a PCB, circuit or programming requirement? Share your project scope to discuss a quote.</p>
+            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+              <Button href={WHATSAPP_HREF} variant="whatsapp" external>
+                <MessageCircle size={18} aria-hidden="true" /> Request a Quote on WhatsApp
+              </Button>
+              <Button href={CALL_HREF} variant="secondary">
+                <Phone size={18} aria-hidden="true" /> Call to Discuss Your Project
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -73,11 +87,11 @@ export default function Home() {
           <SectionHeading
             eyebrow="Solutions / Applications"
             title="Power electronics circuit solutions"
-            text="Charger circuit design, solar controllers and power supply development."
+            text="Custom power electronics design services, SMPS circuits, EV charger circuits and solar controllers."
           />
           <div className="grid gap-5 md:grid-cols-2">
-            {solutions.slice(0, 4).map((s, i) => (
-              <SolutionCard key={s.slug} item={s} index={i} />
+            {['custom-power-electronics', 'smps-charger-circuit', 'ev-charger-circuit', 'solar-mppt'].map((slug) => solutions.find((solution) => solution.slug === slug)).map((s, i) => (
+              <SolutionCard key={s.slug} item={{ ...s, title: serviceSeo[s.slug]?.heading || s.title }} index={i} />
             ))}
           </div>
           <MoreLink to="/solutions">View all solutions</MoreLink>
