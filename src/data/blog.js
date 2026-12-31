@@ -110,6 +110,62 @@ export const articles = [
         ]
       }
     ]
+  },
+  {
+    slug: 'electronics-product-development-project-brief',
+    category: 'Electronics R&D',
+    title: 'How to prepare an electronics product development brief',
+    seoTitle: 'Electronics Product Development: R&D Project Brief | R2R Global',
+    description: 'Prepare a business brief for electronics R&D services: define product requirements, decide between a new design and redesign, and agree prototype milestones.',
+    excerpt: 'A practical project brief for OEMs and other businesses commissioning a new circuit, custom PCB or embedded electronic product.',
+    published: '2026-12-31',
+    primaryService: 'custom-circuit-development',
+    relatedServices: ['custom-circuit-development', 'circuit-design', 'pcb-design', 'embedded-systems-development'],
+    intro: 'A useful electronics product development brief does not need to start with a chosen microcontroller or a finished schematic. It should explain the business requirement, expected product behaviour and constraints. These details help an electronics product development company decide what engineering work is necessary and what needs to be established before committing to a prototype.',
+    sections: [
+      {
+        title: 'Decide whether you need new development or a redesign',
+        paragraphs: [
+          'For a new product, write down who will use it, what equipment it connects to and what problem it should solve. Avoid specifying a component simply because a familiar board uses it. Instead, identify fixed interfaces and constraints that the design must satisfy.',
+          'For an existing product, document the current board revision, the reason for the change and the functions that must remain unchanged. A redesign requested to address obsolete components is a different problem from one requested to add functions or correct an intermittent fault.'
+        ],
+        bullets: ['New product: describe the intended function and constraints.', 'Redesign: identify the authorised existing design, the problem and the desired change.', 'Prototype refinement: share the observed behaviour and conditions under which it occurs.']
+      },
+      {
+        title: 'A requirement matrix that a project team can actually use',
+        paragraphs: [
+          'For each requirement, record its purpose, expected behaviour, priority and how it will be checked. Distinguish mandatory requirements from preferences. Unknown values should be marked for discussion rather than filled with guesses.',
+          'For example, an illustrative programmable LED indicator project might require predefined input states to produce distinct light patterns. The brief should specify which patterns are essential, which inputs trigger them and what should happen after a restart. It should also identify the physical space and the electrical interface to the host product. This is an example of requirement writing, not an R2R Global customer project or a fixed technical specification.'
+        ],
+        bullets: ['Product behaviour: inputs, outputs, operating states and expected responses.', 'Integration: connection points, physical dimensions and enclosure constraints.', 'Commercial requirements: expected volume, target component cost if known and target timeline.', 'Acceptance: measurable tests and who is responsible for providing representative equipment.'],
+        link: { to: '/services/circuit-design', label: 'Discuss electronic circuit design services' }
+      },
+      {
+        title: 'Separate hardware, firmware and enclosure responsibilities',
+        paragraphs: [
+          'An outsourced electronics project may involve several teams. Specify who provides the circuit requirements, who owns the mechanical design and who develops the firmware. A responsibility list helps avoid assumptions about tasks falling outside the agreed engineering scope.',
+          'If a controller is involved, document its interfaces and decide whether firmware already exists or needs to be developed. Changes to hardware and firmware should be identified by revision so the correct combination is evaluated during prototype reviews.'
+        ],
+        link: { to: '/services/embedded-systems-development', label: 'Explore embedded systems development' }
+      },
+      {
+        title: 'Agree milestone decisions before prototype development',
+        paragraphs: [
+          'A practical milestone is a decision point, not merely a delivery date. At the requirements stage, review known constraints and unresolved questions. At the design review stage, check the agreed design documentation. At the prototype stage, compare observed results against the acceptance criteria.',
+          'Keep a short change log with the requirement affected, reason for change, revised deliverables and any effect on schedule or cost. Agree who can approve changes. Prototype approval does not establish production readiness or product-specific compliance; any further qualification must be planned separately.'
+        ],
+        bullets: ['Requirement agreement: identify assumptions and open questions.', 'Design review: confirm the intended revision and agreed output files.', 'Prototype review: record test observations and remaining issues.', 'Handover: confirm the agreed files, ownership and next-stage responsibilities.'],
+        link: { to: '/services/pcb-design#pcb-project-brief', label: 'Use the custom PCB project brief checklist' }
+      },
+      {
+        title: 'Send a useful initial enquiry for electronics R&D services',
+        paragraphs: [
+          'When contacting an engineering provider, include a concise product description, current project status, essential requirements, expected quantity and target timeline. State what you already have and what you want delivered. Ask the provider to identify missing information and separate agreed deliverables from optional work.',
+          'R2R Global provides project-based electronics R&D services in Ghaziabad, Delhi NCR. Start with a requirements discussion before sharing confidential design information; use an agreed file-sharing process for authorised schematics and firmware.'
+        ],
+        link: { to: '/services/custom-circuit-development', label: 'Discuss your electronics product development requirement' }
+      }
+    ]
   }
 ];
 
