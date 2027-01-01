@@ -9,7 +9,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact | R2R Global, Shalimar Garden Extn-II, Ghaziabad"
-        description="Contact R2R Global PCB Design Company in Shalimar Garden Extn-II, Ghaziabad. Call Rahul Verma on 84760 24374 or message on WhatsApp."
+        description="Contact R2R Global PCB Design Company in Shalimar Garden Extn-II, Ghaziabad. Call or message R2R Global on WhatsApp at +91 98912 40633."
       />
       <PageHeader eyebrow="Contact" title={SITE.name} text={SITE.tagline} />
       <section aria-label="Contact details and map" className="section-y">
