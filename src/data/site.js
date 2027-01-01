@@ -9,12 +9,6 @@ export const SITE = {
 
   contacts: [
     {
-      name: 'Rahul Verma',
-      display: '84760 24374',
-      tel: '+918476024374',
-      primary: false,
-    },
-    {
       name: 'HRK',
       display: '98912 40633',
       tel: '+919891240633',
