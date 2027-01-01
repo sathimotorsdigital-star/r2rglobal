@@ -161,9 +161,16 @@ export const serviceSeo = {
     sections: [
       { title: 'Application-specific power conversion', text: 'Discuss the intended input range, output voltage and current, power level, supply characteristics and expected load behaviour. These requirements guide topology selection and the scope of the power circuit design.' },
       { title: 'Circuit, PCB and validation requirements', text: 'Power electronics design considers protection, feedback or control requirements, component stress, heat paths and practical PCB layout. Prototype and testing requirements are agreed for the particular design rather than assumed.' },
+      { title: 'Design handover for a power electronics project', text: 'Before development starts, agree which design inputs, schematic files, board layout and component documentation are needed. Define prototype acceptance criteria and responsibility for electrical, thermal, safety and product-level verification. For a redesign, identify the existing board revision and the performance objective.' },
       { title: 'Design and development scope', text: 'We focus on circuit and PCB design solutions. For a custom converter, power supply or charging circuit, share your specifications and enclosure constraints so the design scope can be reviewed. R2R Global does not supply finished chargers.' },
     ],
-    related: ['smps-charger-circuit', 'ev-charger-circuit', 'power-supply-design'],
+    faqs: [
+      { q: 'What information is needed for a power electronics design quote?', a: 'Provide the input and output specifications, load or battery details, enclosure constraints, expected operating conditions and the required design outputs. Identify any existing design revision and applicable product standards so the engineering scope can be reviewed.' },
+      { q: 'Can you review an existing power conversion board?', a: 'Share the authorised circuit documents or board details, the observed limitation and the intended improvement. A review can identify the requirements for a circuit revision, prototype evaluation and agreed handover.' },
+      { q: 'What design files and validation documents can be discussed?', a: 'Depending on the agreed scope, discuss schematic and PCB design files, fabrication data, a component list and prototype evaluation criteria. Product certification and manufacturing responsibilities must be agreed separately.' },
+    ],
+    related: ['smps-charger-circuit', 'ev-charger-circuit', 'power-supply-design', 'pcb-design', 'custom-circuit-development'],
+    ctaTitle: 'Discuss your custom power electronics project',
   },
   'smps-charger-circuit': {
     heading: 'SMPS Circuit Design',
@@ -173,9 +180,16 @@ export const serviceSeo = {
     sections: [
       { title: 'Design requirements', text: 'Share the required input range, output voltage and current, power level, battery compatibility where relevant, and any space or cooling constraints. The topology, control approach and protection requirements can then be reviewed for the application.' },
       { title: 'Switching stage and PCB considerations', text: 'Feedback, charge control, grounding, separation and thermal paths are important considerations for a switching design. A practical development brief also defines relevant validation conditions. The final approach depends on the project requirements.' },
+      { title: 'SMPS prototype and design-file requirements', text: 'Define the required schematic, PCB files and component documentation, along with the intended supply and load conditions for evaluation. Discuss output regulation, thermal behaviour, protection and applicable insulation requirements as acceptance topics. The prototype and product validation scope should be agreed before estimating the development work.' },
       { title: 'Circuit development, not finished chargers', text: 'We provide design and development support for electronic circuits and PCBs rather than ready-to-sell charger units. Share your requirements to discuss the circuit, prototype and testing scope.' },
     ],
-    related: ['power-supply-design', 'custom-power-electronics', 'ev-charger-circuit'],
+    faqs: [
+      { q: 'Can I request SMPS circuit design for a specified output?', a: 'Share the supply specification, required output voltage and current, load behaviour, enclosure and environmental constraints. The appropriate design and evaluation scope depends on those requirements.' },
+      { q: 'What should I provide for an existing SMPS board redesign?', a: 'Provide any authorised schematic and PCB files, the board revision, operating conditions and the specific changes required. If a fault is involved, share the documented symptoms rather than attempting unsafe live measurements.' },
+      { q: 'How is an SMPS design ready for handover evaluated?', a: 'Agree the intended design files, prototype checks and acceptance criteria at the quotation stage. Relevant electrical, thermal and safety verification must be performed by qualified personnel; a circuit design alone is not product certification.' },
+    ],
+    related: ['power-supply-design', 'custom-power-electronics', 'ev-charger-circuit', 'pcb-design'],
+    ctaTitle: 'Request an SMPS circuit design quote',
   },
   'ev-charger-circuit': {
     heading: 'EV Charger Circuit Design',
@@ -185,8 +199,15 @@ export const serviceSeo = {
     sections: [
       { title: 'Charging circuit requirements', text: 'Share the battery chemistry, pack voltage, charging requirements, supply conditions and relevant control interfaces. An application-specific design needs these inputs before the circuit and its validation scope can be agreed.' },
       { title: 'Charge control and protection', text: 'The design discussion can include the required charge-control behaviour, indication, protection stages and PCB layout suited to the enclosure. Testing requirements and applicable compliance requirements should be defined for the intended application.' },
+      { title: 'From EV battery requirements to charger board handover', text: 'For a new charger or a revision, provide the authorised battery and BMS documentation, target enclosure and electrical interfaces. Specify whether the requirement is a control circuit, PCB layout or a broader prototype development project. Agree test responsibilities, design-file formats and product-level safety and compliance criteria before approving any production design.' },
       { title: 'Discuss your development project', text: 'R2R Global focuses on charger circuit and PCB development rather than selling finished chargers or installing charging stations. Share your design specifications to discuss feasibility and project scope.' },
     ],
-    related: ['smps-charger-circuit', 'custom-power-electronics', 'pcb-design'],
+    faqs: [
+      { q: 'What information is needed for EV charger circuit development?', a: 'Share the vehicle application, battery pack and BMS specifications, required charging profile, supply conditions, control interfaces and enclosure details. Battery and charger compatibility must be evaluated for the intended application.' },
+      { q: 'Can I request a charger control board rather than a complete charger?', a: 'Yes, a control-board or PCB development requirement can be discussed separately. Clarify the interfaces to the power stage, battery system and existing hardware, plus the required design files.' },
+      { q: 'Do you supply finished EV chargers or charging stations?', a: 'R2R Global focuses on electronic circuit and PCB development. For a development quote, share the design requirements and agree prototype evaluation, compliance and production responsibilities before work begins.' },
+    ],
+    related: ['smps-charger-circuit', 'custom-power-electronics', 'pcb-design', 'embedded-systems-development'],
+    ctaTitle: 'Discuss your EV charger circuit design requirement',
   },
 };
