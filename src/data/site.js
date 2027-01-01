@@ -81,6 +81,7 @@ export const FOOTER_QUICK = [
   { to: '/projects', label: 'Projects' },
   { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
+  { to: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
 export const FOOTER_SERVICES = [

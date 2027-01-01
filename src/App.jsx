@@ -16,6 +16,7 @@ import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Blog from './pages/Blog.jsx';
 import BlogArticle from './pages/BlogArticle.jsx';
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogArticle />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -11,6 +11,7 @@ import { articles, articlePath } from './data/blog.js';
 export { SITE_URL };
 export const routes = [
   ...NAV_LINKS.map(({ to }) => to),
+  '/privacy-policy',
   ...articles.map(articlePath),
   ...[...services, ...solutions].map(({ slug }) => `/services/${slug}`),
 ];

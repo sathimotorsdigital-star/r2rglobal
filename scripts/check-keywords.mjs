@@ -47,11 +47,16 @@ for (const [keyword, path, naturalVariant] of map) {
 if (map.length !== 20 || new Set(map.map(([keyword]) => keyword)).size !== 20 || pages.size !== 11) throw new Error('Approved keyword/page mapping changed');
 const sitemap = await readFile(resolve(out, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const expectedCount = 28 + 1 + articles.length;
+const expectedCount = 28 + 1 + articles.length + 1;
 if (urls.length !== expectedCount || new Set(urls).size !== expectedCount) throw new Error(`Expected ${expectedCount} distinct sitemap URLs`);
 for (const path of pages.keys()) {
   if (!urls.includes(canonicalOrigin + path)) throw new Error(`Missing sitemap URL: ${path}`);
 }
+const privacyHtml = await readFile(resolve(out, 'privacy-policy.html'), 'utf8');
+if (!urls.includes(canonicalOrigin + '/privacy-policy') || !privacyHtml.includes('<link rel="canonical" href="' + canonicalOrigin + '/privacy-policy"') || !privacyHtml.includes('Meta Pixel')) throw new Error('Privacy policy missing');
+const homeHtml = await readFile(resolve(out, 'index.html'), 'utf8');
+if (!homeHtml.includes('href="/privacy-policy"')) throw new Error('Privacy policy footer link missing');
+console.log('PASS privacy policy and footer link');
 const blogIndex = await readFile(resolve(out, 'blog.html'), 'utf8');
 if (!urls.includes(canonicalOrigin + '/blog') || !blogIndex.includes('<link rel="canonical" href="' + canonicalOrigin + '/blog"')) throw new Error('Blog index missing');
 for (const article of articles) {

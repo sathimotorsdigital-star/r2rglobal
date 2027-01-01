@@ -133,6 +133,10 @@
           const message = document.createElement('p');
           message.textContent = 'Allow Meta advertising measurement to help us understand ad performance? You can decline without affecting website access.';
           message.style.margin = '0 0 12px';
+          const policyLink = document.createElement('a');
+          policyLink.href = '/privacy-policy';
+          policyLink.textContent = 'Privacy Policy';
+          policyLink.style.cssText = 'display:inline-block;margin:0 0 12px;color:#075783;text-decoration:underline';
           const actions = document.createElement('div');
           actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
           const settings = document.createElement('button');
@@ -152,7 +156,7 @@
             return button;
           }
           actions.append(makeButton('Decline', 'denied'), makeButton('Allow', 'granted'));
-          panel.append(message, actions);
+          panel.append(message, policyLink, actions);
           settings.addEventListener('click', function () {
             panel.hidden = false;
             settings.hidden = true;
