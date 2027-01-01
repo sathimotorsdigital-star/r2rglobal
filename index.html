@@ -66,6 +66,105 @@
       })();
     </script>
 
+    <!-- Meta Pixel: production only, after advertising consent. -->
+    <script id="r2r-meta-pixel">
+      (function () {
+        if (location.protocol !== 'https:' ||
+            !['www.r2rglobal.in', 'r2rglobal.in'].includes(location.hostname)) return;
+
+        const pixelId = '2276802909852464';
+        const consentKey = 'r2r-meta-consent';
+        let consent = null;
+        try { consent = localStorage.getItem(consentKey); } catch {}
+        let initialized = false;
+        let lastPath = null;
+
+        function trackPage() {
+          if (consent !== 'granted' || !initialized) return;
+          if (lastPath === location.pathname) return;
+          lastPath = location.pathname;
+          window.fbq('track', 'PageView');
+        }
+
+        function startPixel() {
+          if (!initialized) {
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            window.fbq('init', pixelId);
+            initialized = true;
+          }
+          window.fbq('consent', 'grant');
+          trackPage();
+        }
+
+        function choose(value) {
+          consent = value;
+          try { localStorage.setItem(consentKey, value); } catch {}
+          if (value === 'granted') startPixel();
+          else if (initialized) {
+            window.fbq('consent', 'revoke');
+            lastPath = null;
+          }
+        }
+
+        if (consent === 'granted') startPixel();
+
+        // React Router navigation does not reload the HTML.
+        for (const method of ['pushState', 'replaceState']) {
+          const original = history[method];
+          history[method] = function () {
+            const result = original.apply(this, arguments);
+            trackPage();
+            return result;
+          };
+        }
+        window.addEventListener('popstate', trackPage);
+
+        function mountConsentControls() {
+          const panel = document.createElement('section');
+          panel.setAttribute('aria-label', 'Advertising privacy preferences');
+          panel.style.cssText = 'position:fixed;z-index:10000;left:50%;transform:translateX(-50%);bottom:16px;width:min(440px,calc(100% - 32px));padding:16px;background:#fff;color:#172c3b;border:1px solid #d8e1e7;border-radius:12px;box-shadow:0 6px 24px #0002;font:14px/1.5 system-ui,sans-serif';
+          const message = document.createElement('p');
+          message.textContent = 'Allow Meta advertising measurement to help us understand ad performance? You can decline without affecting website access.';
+          message.style.margin = '0 0 12px';
+          const actions = document.createElement('div');
+          actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+          const settings = document.createElement('button');
+          settings.type = 'button';
+          settings.textContent = 'Ad privacy';
+          settings.style.cssText = 'position:fixed;z-index:9998;left:50%;transform:translateX(-50%);bottom:4px;background:#fff;color:#075783;border:1px solid #d8e1e7;border-radius:8px;padding:4px 8px;font:11px system-ui,sans-serif;cursor:pointer';
+          function makeButton(label, value) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = label;
+            button.style.cssText = 'flex:1;padding:9px 12px;border:1px solid #075783;border-radius:7px;cursor:pointer;background:#fff;color:#075783;font:600 14px system-ui,sans-serif';
+            button.addEventListener('click', function () {
+              choose(value);
+              panel.hidden = true;
+              settings.hidden = false;
+            });
+            return button;
+          }
+          actions.append(makeButton('Decline', 'denied'), makeButton('Allow', 'granted'));
+          panel.append(message, actions);
+          settings.addEventListener('click', function () {
+            panel.hidden = false;
+            settings.hidden = true;
+          });
+          panel.hidden = consent === 'granted' || consent === 'denied';
+          settings.hidden = !panel.hidden;
+          document.body.append(panel, settings);
+        }
+        document.addEventListener('DOMContentLoaded', mountConsentControls, { once: true });
+      })();
+    </script>
+
     <!-- Primary SEO -->
     <title>R2R Global | PCB Design, Power Electronics & EV Charger Solutions</title>
 
