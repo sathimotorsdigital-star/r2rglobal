@@ -3,6 +3,13 @@ import PageHeader from '../components/PageHeader.jsx';
 import SolutionCard from '../components/SolutionCard.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import { solutions } from '../data/solutions.js';
+import { serviceSeo } from '../data/serviceSeo.js';
+
+const prioritySlugs = ['custom-power-electronics', 'smps-charger-circuit', 'ev-charger-circuit'];
+const orderedSolutions = [
+  ...prioritySlugs.map((slug) => solutions.find((solution) => solution.slug === slug)),
+  ...solutions.filter((solution) => !prioritySlugs.includes(solution.slug)),
+];
 
 export default function Solutions() {
   return (
@@ -18,8 +25,8 @@ export default function Solutions() {
       />
       <section aria-label="All solutions" className="section-y">
         <div className="container-r2r grid gap-5 md:grid-cols-2">
-          {solutions.map((s, i) => (
-            <SolutionCard key={s.slug} item={s} index={i} />
+          {orderedSolutions.map((s, i) => (
+            <SolutionCard key={s.slug} item={{ ...s, title: serviceSeo[s.slug]?.heading || s.title }} index={i} />
           ))}
         </div>
       </section>

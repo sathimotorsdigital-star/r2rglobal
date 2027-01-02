@@ -94,3 +94,18 @@ for (const path of portfolioServicePaths) {
 if (!projectHtml.includes('<link rel="canonical" href="' + canonicalOrigin + '/projects"') || !urls.includes(canonicalOrigin + '/projects')) throw new Error('Portfolio canonical or sitemap entry missing');
 console.log('PASS: 8 portfolio examples with requirements, related service links, and project-qualified WhatsApp enquiries.');
 console.log(`PASS: all 20 approved keywords mapped to 11 landing pages; ${expectedCount} unique sitemap URLs, including blog and ${articles.length} articles.`);
+
+// High-priority commercial links must also be visible on the service hubs.
+for (const [hub, slugs] of [
+  ['services.html', ['pcb-design', 'custom-circuit-development', 'microcontroller-programming', 'ic-programming', 'circuit-design', 'led-pcb', 'embedded-systems-development']],
+  ['solutions.html', ['custom-power-electronics', 'smps-charger-circuit', 'ev-charger-circuit']],
+]) {
+  const html = await readFile(resolve(out, hub), 'utf8');
+  const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] ?? '';
+  const positions = slugs.map(slug => main.indexOf('href="/services/' + slug + '"'));
+  if (positions.some((pos, i) => pos < 0 || (i > 0 && pos <= positions[i - 1]))) throw new Error('Priority commercial links missing or out of order on ' + hub);
+  for (const slug of slugs) {
+    if (!new RegExp('<h3[^>]*>\\s*<a[^>]*href="/services/' + slug + '"').test(main)) throw new Error('Missing descriptive heading link for ' + slug);
+  }
+  console.log('PASS priority commercial heading links: ' + hub);
+}

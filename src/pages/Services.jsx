@@ -3,6 +3,14 @@ import PageHeader from '../components/PageHeader.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import { services } from '../data/services.js';
+import { serviceSeo } from '../data/serviceSeo.js';
+
+// The approved commercial targets appear before specialist circuit applications.
+const prioritySlugs = ['pcb-design', 'custom-circuit-development', 'microcontroller-programming', 'ic-programming', 'circuit-design', 'led-pcb', 'embedded-systems-development'];
+const orderedServices = [
+  ...prioritySlugs.map((slug) => services.find((service) => service.slug === slug)),
+  ...services.filter((service) => !prioritySlugs.includes(service.slug)),
+];
 
 export default function Services() {
   return (
@@ -18,8 +26,8 @@ export default function Services() {
       />
       <section aria-label="All services" className="section-y">
         <div className="container-r2r grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <ServiceCard key={s.slug} item={s} index={i} />
+          {orderedServices.map((s, i) => (
+            <ServiceCard key={s.slug} item={{ ...s, title: serviceSeo[s.slug]?.heading || s.title }} index={i} />
           ))}
         </div>
       </section>

@@ -12,7 +12,7 @@ export default function ServiceCard({ item, index = 0 }) {
         <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-r2r-cyan text-r2r-navy">
           <Icon size={24} aria-hidden="true" />
         </span>
-        <h3>{item.title}</h3>
+        <h3><Link to={`/services/${item.slug}`} className="hover:text-r2r-deep">{item.title}</Link></h3>
         <p className="mt-2 text-sm text-r2r-muted sm:text-base">{item.short}</p>
 
         <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-r2r-tealdark">Applications</p>

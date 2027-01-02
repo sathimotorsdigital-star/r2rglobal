@@ -70,7 +70,7 @@ export const serviceSeo = {
   },
   'custom-circuit-development': {
     heading: 'Electronics R&D Services',
-    title: 'Electronics R&D Services | R2R Global',
+    title: 'Electronics R&D Services & Product Development | R2R Global',
     description: 'Electronics R&D services for custom product circuits, from feasibility and requirement discussion to schematic, PCB, prototype, testing and refinement.',
     intro: 'R2R Global is an electronics product development company in Ghaziabad, Delhi NCR, providing project-based electronics R&D services for businesses developing or improving electronic circuits. We work from a functional requirement or an authorised existing sample through the agreed schematic, PCB, prototype and validation stages.',
     sections: [
@@ -92,7 +92,7 @@ export const serviceSeo = {
   },
   'microcontroller-programming': {
     heading: 'Microcontroller Programming Services',
-    title: 'Microcontroller Programming Services | R2R Global',
+    title: 'Microcontroller Programming Services & Firmware | R2R Global',
     description: 'Microcontroller programming and firmware development services for application-specific electronic projects. Discuss your controller, hardware and desired behaviour.',
     intro: 'R2R Global offers microcontroller programming services for custom electronic projects. The work begins with the target controller, the hardware it will interact with and the required behaviour, so the firmware scope can be defined for the actual application.',
     sections: [
