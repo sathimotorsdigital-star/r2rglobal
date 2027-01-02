@@ -166,6 +166,64 @@ export const articles = [
         link: { to: '/services/custom-circuit-development', label: 'Discuss your electronics product development requirement' }
       }
     ]
+  },
+  {
+    slug: 'power-electronics-design-project-checklist',
+    category: 'Power electronics',
+    title: 'Power electronics design: project specification and acceptance checklist',
+    seoTitle: 'Power Electronics Design Project Checklist | R2R Global',
+    description: 'Prepare a B2B design brief for a custom power electronics, SMPS or light EV charger circuit. Compare project scope, interfaces, acceptance criteria and deliverables.',
+    excerpt: 'A buyer checklist for specifying a new charging or power conversion board, separating design tasks from prototype validation and requesting a useful engineering quote.',
+    published: '2027-01-02',
+    primaryService: 'custom-power-electronics',
+    relatedServices: ['custom-power-electronics', 'smps-charger-circuit', 'ev-charger-circuit', 'pcb-design'],
+    intro: 'A manufacturer can get more comparable power electronics design proposals by defining the intended application, operating conditions, deliverables and acceptance criteria before requesting a quotation. A board for an industrial power supply and a light EV charger may both need power conversion, but the integration and validation requirements are different. Use this checklist to identify what is known, what must be clarified and who is responsible for each stage.',
+    sections: [
+      {
+        title: 'Choose the engineering scope before specifying a board',
+        paragraphs: [
+          'A complete charger development project is not the same as a charger control-board revision. Start by identifying the intended product and whether the engineering need is a power circuit, control circuit, sensing interface, PCB layout or a combined development assignment.',
+          'For an existing design, include the revision and authorised documents, then describe the change you need. For a new product, provide a functional specification rather than assuming a specific circuit topology. This keeps the engineering discussion focused on the actual requirement.'
+        ],
+        bullets: ['Power stage: identify the intended input and output interfaces, load and operating conditions.', 'Control board: document the connections to the existing power stage, sensors and control system.', 'PCB layout: provide approved design information and mechanical constraints.', 'Prototype evaluation: agree the representative hardware, acceptance criteria and the party responsible for testing.'],
+        link: { to: '/services/custom-power-electronics', label: 'Explore power electronics design services' }
+      },
+      {
+        title: 'SMPS circuit design: what to share for a quotation',
+        paragraphs: [
+          'For an SMPS design, the specification should identify the supply and load requirements, intended enclosure, operating environment and any relevant isolation, protection or product-standard requirements. If the intended stage charges a battery, specify the battery and interface documentation separately.',
+          'State whether the project involves an existing unit, a new circuit, or only fabrication-ready PCB files. Confirm which performance and product-safety evaluations are in scope. Do not infer prototype approval from a schematic or layout review.'
+        ],
+        bullets: ['Input and output requirements, including the operating ranges.', 'Load description and expected operating states.', 'Board outline, connection points and enclosure information.', 'Required design documentation and prototype evaluation responsibilities.'],
+        link: { to: '/services/smps-charger-circuit', label: 'Discuss your SMPS circuit design requirement' }
+      },
+      {
+        title: 'EV charger circuit design: confirm interfaces and intended use',
+        paragraphs: [
+          'A light EV charging project requires the intended vehicle application, authorised battery and BMS specifications, charging interface, enclosure constraints and applicable product requirements. Clarify whether the engineering request is for a control PCB, a power stage or a wider integrated prototype.',
+          'Define compatibility and evaluation requirements with qualified engineering personnel before product approval. An existing connector type or nominal battery voltage alone is not evidence that a new charger board is compatible. R2R Global focuses on circuit development rather than finished charger sales or charging-station installation.'
+        ],
+        link: { to: '/services/ev-charger-circuit', label: 'Explore EV charger circuit design' }
+      },
+      {
+        title: 'Define a PCB handover package and acceptance record',
+        paragraphs: [
+          'A useful handover records the exact hardware revision, the agreed design files and any limitations of the prototype evaluation. Discuss what your fabricator or assembly partner needs and which party is responsible for producing and reviewing the files.',
+          'Before approving a production design, ask for a shared record of each agreed requirement, its evaluation method, the observed outcome and any open issues. Electrical, thermal, safety and applicable compliance evaluation must be defined for the actual product and performed by qualified personnel. This checklist is for procurement and engineering coordination, not a live testing procedure.'
+        ],
+        bullets: ['Requirement ID and agreed acceptance criterion.', 'Board and firmware revision evaluated, where applicable.', 'Test responsibility, evidence and unresolved items.', 'Agreed schematic, layout, fabrication files and component documentation.'],
+        link: { to: '/services/pcb-design', label: 'Explore PCB design and development' }
+      },
+      {
+        title: 'Copy this brief into your enquiry',
+        paragraphs: [
+          'A complete initial message need not disclose confidential schematics. Share a short non-confidential summary first, then arrange an appropriate way to provide authorised technical files. Mark unknown details as open questions rather than inventing specifications.',
+          'The following fields can be used for a project-based power electronics design quotation. They help distinguish B2B engineering work from a request to buy a finished power supply or charger.'
+        ],
+        bullets: ['Company and product application:', 'New development or existing board revision:', 'Input, output and intended load requirements:', 'Battery and BMS information, if relevant:', 'Mechanical dimensions and interfaces:', 'Operating environment and applicable requirements:', 'Required design files and prototype deliverables:', 'Expected quantity, target timeline and approval responsibilities:'],
+        link: { to: '/services/custom-power-electronics', label: 'Request a project discussion with R2R Global' }
+      }
+    ]
   }
 ];
 
