@@ -224,6 +224,63 @@ export const articles = [
         link: { to: '/services/custom-power-electronics', label: 'Request a project discussion with R2R Global' }
       }
     ]
+  },
+  {
+    slug: 'led-board-prototype-approval-checklist',
+    category: 'LED electronics',
+    title: 'How to specify and approve a custom LED board prototype',
+    seoTitle: 'Custom LED Board Prototype Approval Checklist | R2R Global',
+    description: 'A practical checklist for manufacturers specifying LED board geometry, lighting functions, interfaces, prototype acceptance and design handover.',
+    excerpt: 'Turn a lighting concept or existing fixture into a documented engineering brief, with clear prototype approval criteria and design handover requirements.',
+    published: '2027-01-02',
+    primaryService: 'led-pcb',
+    relatedServices: ['led-pcb', 'pcb-design', 'microcontroller-programming'],
+    intro: 'A custom lighting board can fit its housing and still fail to produce the required visual behaviour. Manufacturers requesting LED circuit board design should define how the board, optical components, enclosure and product controls are expected to work together. This guide helps engineering and procurement teams prepare a brief and agree what a representative prototype must demonstrate before approving production development.',
+    sections: [
+      {
+        title: 'Start with the fixture, not just the PCB outline',
+        paragraphs: [
+          'A photograph of a sample board is useful for discussion but does not establish the mechanical constraints. A drawing with dimensions, mounting holes, connector positions, available component height and the relationship between LEDs and the lens or reflector helps prevent avoidable revisions.',
+          'Identify which mechanical details are fixed and which may change during engineering. If an existing housing is being reused, include its revision and any relevant assembly restrictions. A design intended for a new enclosure may need the enclosure and PCB to be reviewed together.'
+        ],
+        bullets: ['Board outline, mounting and connector drawing.', 'LED positions in relation to the optical assembly.', 'Available height, clearance and enclosure constraints.', 'Expected production quantity and assembly method.'],
+        link: { to: '/services/led-pcb', label: 'Explore LED circuit board design and custom LED circuit design' }
+      },
+      {
+        title: 'Document the lighting functions as separate operating states',
+        paragraphs: [
+          'For a sequential indicator or custom tail-light assembly, describe what the product should do when each input changes. For a reflector board, describe the intended illumination. For a matrix panel, identify display patterns and the required response to control inputs.',
+          'An example state description could specify standby, active illumination, a requested sequence and return to standby. Agree which state takes priority if two supported functions are requested simultaneously. Do not assume these example states are suitable for every vehicle or application; product-level functional and compliance requirements must be confirmed for the intended use.'
+        ],
+        bullets: ['Input or command that initiates each required state.', 'Expected light behaviour, colour, sequence direction and timing where relevant.', 'Expected behaviour when the command ends or the controller restarts.', 'Required behavior when multiple supported inputs occur together.'],
+        link: { to: '/services/microcontroller-programming', label: 'Discuss programmable control requirements' }
+      },
+      {
+        title: 'Agree on how visual and electrical requirements will be evaluated',
+        paragraphs: [
+          'Use a representative fixture with the intended lens or reflector when visual uniformity and light distribution are important. An exposed board on a bench may look different from the assembled product. Agree the evaluation conditions and how results will be documented.',
+          'Specify the intended supply range, connectors, operating environment and expected duty conditions to the design team. Discuss evaluation of light output, thermal behaviour, mechanical fit and electrical functionality. The actual acceptance limits and methods should be defined with qualified engineers for the specific application. This is an approval checklist, not a substitute for engineering validation or applicable product compliance.'
+        ],
+        bullets: ['Mechanical fit: agreed housing and drawing revision.', 'Visual performance: agreed viewing and illumination conditions.', 'Electrical and thermal behaviour: agreed operating conditions and evaluation responsibilities.', 'Functional response: agreed input states and expected output behaviour.']
+      },
+      {
+        title: 'Separate prototype approval from production handover',
+        paragraphs: [
+          'Record the board revision, firmware revision if applicable, sample configuration, acceptance findings and any open issues. Confirm whether corrections require a second prototype. A successful first sample should not be treated as approval of untested variants or as proof of regulatory compliance.',
+          'For PCB design and development, ask which design outputs are included in the quotation and which will be supplied at each milestone. Discuss the agreed schematic, PCB layout, fabrication and assembly files, component documentation and any firmware handover. Confirm file ownership, supported revisions and responsibility for manufacturing review before production.'
+        ],
+        link: { to: '/services/pcb-design', label: 'Explore PCB design and development' }
+      },
+      {
+        title: 'Send a project enquiry with these fields',
+        paragraphs: [
+          'R2R Global lists reflector, running indicator and matrix LED board examples in its project portfolio. Use them to identify a relevant application type, rather than assuming the same circuit will meet a new specification.',
+          'For an initial custom LED circuit design enquiry, send the following non-confidential information. More detailed authorised drawings can be shared separately through an agreed channel. The scope and quotation depend on these requirements.'
+        ],
+        bullets: ['Company name, product and intended application:', 'New fixture or existing product revision:', 'Board size, housing and mounting constraints:', 'Supply, connector and lighting function requirements:', 'Reference drawing or desired pattern:', 'Prototype quantity and estimated production quantity:', 'Required design deliverables and target timeline:', 'Acceptance criteria and any applicable product requirements:'],
+        link: { to: '/projects', label: 'View R2R Global project examples' }
+      }
+    ]
   }
 ];
 
